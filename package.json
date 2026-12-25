@@ -1,0 +1,25 @@
+{
+  "name": "@local/dsh-video-gen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate short AI videos from text prompts through OpenKodo's /v1/videos API, directly inside a DSH conversation.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

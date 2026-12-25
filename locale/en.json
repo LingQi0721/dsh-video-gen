@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Video generation (OpenKodo)",
+    "description": "Generates short AI videos from text prompts in the conversation through OpenKodo's /v1/videos API and saves the MP4 locally. The generate_video tool submits a job, polls until it finishes and downloads the file; it reads the OPENKODO_API_KEY credential (or env var) and is billed by OpenKodo per second of output from the wallet, with automatic refund on failure. Default model MiniMax-H3, output folder ~/Movies/DSH生成视频.",
+    "detail": "docs/DETAIL.md"
+  }
+}

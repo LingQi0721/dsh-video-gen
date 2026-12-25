@@ -1,0 +1,10 @@
+- insert:
+    - id: video-gen
+      name: '@local/dsh-video-gen'
+      config:
+        apiBase: https://api.openkodo.ai
+        credentialName: OPENKODO_API_KEY
+        defaultModel: MiniMax-H3
+        outputDir: '~/Movies/DSH生成视频'
+        pollIntervalMs: 5000
+        pollTimeoutMs: 900000

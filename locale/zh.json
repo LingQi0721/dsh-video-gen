@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AI 视频生成（OpenKodo）",
+    "description": "在对话里用文字提示生成短视频：通过 OpenKodo 的 /v1/videos 接口提交任务、轮询完成后把 MP4 下载到本机。工具名 generate_video；密钥取 DSH 凭据库里的 OPENKODO_API_KEY（或同名环境变量）。费用按输出秒数从 OpenKodo 钱包扣除，失败自动退款。默认模型 MiniMax-H3，输出目录 ~/Movies/DSH生成视频。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
