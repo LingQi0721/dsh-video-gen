@@ -23,10 +23,12 @@ plugin_manager install_bundle target=/path/to/dsh-video-gen
 | `prompt`（必填） | 画面描述：主体、动作、环境、运镜、光线、风格 |
 | `model` | 模型 id，默认 `MiniMax-H3`；另有 `MiniMax-H3-Highspeed`、`MiniMax-H3-Max`、`kling-3.0`、`kling-3.0-turbo`、`happyhorse-1.1-t2v`、`viduq3`、`viduq3-pro`、`viduq3-turbo`、`wan3.0-video`、`wan3.0-video-prime` 等 |
 | `seconds` | 时长（秒），默认 5；多数模型支持 5 / 10 |
-| `resolution` | 分辨率，如 `720p`、`1080p`（具体以厂商支持为准） |
+| `resolution` | 分辨率：MiniMax-H3 支持 `768P`、`2K`（默认 `768P`；`720p` 会被拒绝） |
 | `name` | 可选输出文件名（不带路径） |
 
 流程：POST `/v1/videos` → 轮询 `GET /v1/videos/{id}` → `GET /v1/videos/{id}/content` → 保存 MP4 → 返回文件绝对路径。
+
+注意：MiniMax-H3 经 OpenKodo 输出的是 16:9 横屏（`aspect_ratio` 参数实测被 OpenKodo 忽略），要竖屏 9:16 请在剪映里裁切或换其他模型验证。
 
 ## 配置（cordis.patch.yml）
 

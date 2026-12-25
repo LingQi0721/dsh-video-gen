@@ -150,7 +150,7 @@ async function generateVideo(ctx, args, settings, signal) {
   const seconds = Number.isFinite(Number(args?.seconds)) && Number(args.seconds) > 0
     ? String(Math.round(Number(args.seconds)))
     : '5';
-  const resolution = String(args?.resolution ?? '720p').trim() || '720p';
+  const resolution = String(args?.resolution ?? '768P').trim() || '768P';
   const key = await resolveApiKey(ctx, settings.credentialName);
 
   const headers = {
@@ -275,7 +275,7 @@ export async function apply(ctx, config = {}) {
       '',
       'Prompt tips: write one shot per call. Describe subject, action, environment, camera move/angle, lighting and look; one clear action per 5 s. Put any spoken words in quotes with a language tag, e.g. 她说："<d>[zh] 这条金条多少钱？</d>". Avoid asking the model to render on-screen text / subtitles / logos (they come out garbled) — add titles later in 剪映.',
       'Models: MiniMax-H3 (default, text-to-video), MiniMax-H3-Highspeed, MiniMax-H3-Max, kling-3.0, kling-3.0-turbo, happyhorse-1.1-t2v, viduq3, viduq3-pro, viduq3-turbo, wan3.0-video, wan3.0-video-prime (some "i2v"/"r2v" variants expect a reference image, not supported by this text-only tool).',
-      'Cost: billed by OpenKodo per second of output at the vendor price; the job is charged when accepted and refunded automatically if it fails. Typical clips are 5 s or 10 s at 720p or 1080p — confirm the model, duration and resolution with the user before generating if they have not said.',
+      'Cost: billed by OpenKodo per second of output at the vendor price; the job is charged when accepted and refunded automatically if it fails. Typical clips are 5 s at 768P (MiniMax-H3 supports 768P and 2K, 4–15 s) — confirm the model, duration and resolution with the user before generating if they have not said.',
       '',
       'After success: give the user the returned path (or call present with it) and tell them the file can be dropped straight into 剪映.',
     ].join('\n'),
@@ -295,7 +295,7 @@ export async function apply(ctx, config = {}) {
       },
       resolution: {
         type: 'string',
-        description: 'Output resolution, e.g. "720p" or "1080p" (default 720p; what a model supports depends on the vendor).',
+        description: 'Output resolution: MiniMax-H3 supports "768P" and "2K" (default 768P). A resolution the model does not offer is billed at the next tier up; "720p" on MiniMax-H3 is rejected.',
       },
       name: {
         type: 'string',
